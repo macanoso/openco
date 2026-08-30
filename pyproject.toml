@@ -1,0 +1,22 @@
+[project]
+name = "openco"
+version = "0.1.0"
+description = "Queryable extraction of Colombian open data (datos.gov.co, DANE) for downstream analysis and visualization."
+readme = "README.md"
+authors = [
+    { name = "macanoso", email = "macanoso@unal.edu.co" }
+]
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "httpx>=0.28.1",
+    "rich>=15.0.0",
+    "typer>=0.27.2",
+]
+
+[project.scripts]
+openco = "openco.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.9.23,<0.10.0"]
+build-backend = "uv_build"

@@ -1,0 +1,53 @@
+schema: spec-driven
+
+context: |
+  Project: openco - a Python package + CLI that extracts Colombian open data
+  (datos.gov.co, DANE) into a queryable local form, for consumption by a
+  separate visualization project.
+
+  Tech stack: Python 3.12, uv (dependency/venv management), Typer (CLI),
+  httpx (HTTP), Rich (terminal output). src/ layout, package at src/openco/.
+
+  Domain knowledge:
+  - datos.gov.co runs on Socrata. Every dataset has an 8-char resource id
+    (xxxx-xxxx) and a SODA API at https://www.datos.gov.co/resource/{id}.json,
+    queryable with SoQL ($select, $where, $limit, $offset, $q, $order, $group).
+    Many DANE datasets are published here too - prefer this path when a
+    dataset is available on it.
+  - DANE has no unified REST API. Access is per-dataset: (a) datasets DANE
+    mirrors on datos.gov.co (Socrata client), (b) direct file downloads
+    (XLSX/CSV/ZIP) linked from topic pages on dane.gov.co - no stable API,
+    needs link discovery, (c) a few dedicated services like SIPSA
+    (agricultural prices), which is a SOAP web service
+    (WSDL: http://appweb.dane.gov.co/sipsaWS/SrvSipsaUpraBeanService?WSDL),
+    not REST.
+  - Goal is a queryable local cache (not just one-shot fetches) so a
+    downstream project can pull normalized data for charts without
+    re-implementing source-specific access.
+
+  Conventions:
+  - Spec-driven: features start as an OpenSpec change proposal before code.
+  - New source connectors should be verified against the live API/site
+    before being specified or implemented - do not assume endpoint shapes.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
